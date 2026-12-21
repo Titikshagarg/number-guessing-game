@@ -1,40 +1,54 @@
 import random
 
 print("Welcome to the Number Guessing Game!")
-print("I have selected a number between 1 and 100.")
-print("You have 7 attempts to guess it.")
 
-secret_number = random.randint(1, 100)
-attempts = 7
+while True:
 
-while attempts > 0:
+    secret_number = random.randint(1, 100)
+    attempts = 7
 
-    try:
-        guess = int(input("Enter your guess: "))
+    print("\nI have selected a number between 1 and 100.")
+    print("You have 7 attempts to guess it.")
 
-    except ValueError:
-        print("Invalid input! Please enter a whole number.")
-        continue
+    while attempts > 0:
 
-    if guess < 1 or guess > 100:
-        print("Please enter a number between 1 and 100.")
-        continue
+        try:
+            guess = int(input("Enter your guess: "))
 
-    attempts -= 1
+        except ValueError:
+            print("Invalid input! Please enter a whole number.")
+            continue
 
-    if guess == secret_number:
-        print("Congratulations! You guessed it correctly!")
-        print("Attempts used:", 7 - attempts)
-        break
+        if guess < 1 or guess > 100:
+            print("Please enter a number between 1 and 100.")
+            continue
 
-    elif guess < secret_number:
-        print("Too low! Try a higher number.")
+        attempts -= 1
+
+        if guess == secret_number:
+            print("Congratulations! You guessed it correctly!")
+            print("Attempts used:", 7 - attempts)
+            break
+
+        elif guess < secret_number:
+            print("Too low! Try a higher number.")
+
+        else:
+            print("Too high! Try a lower number.")
+
+        print("Attempts remaining:", attempts)
 
     else:
-        print("Too high! Try a lower number.")
+        print("Game Over!")
+        print("The correct number was:", secret_number)
 
-    print("Attempts remaining:", attempts)
+    play_again = input("\nPlay again? (yes/no): ").strip().lower()
 
-else:
-    print("Game Over!")
-    print("The correct number was:", secret_number)
+    while play_again not in ["yes", "no"]:
+        print("Invalid choice! Please enter yes or no.")
+        play_again = input("Play again? (yes/no): ").strip().lower()
+
+    if play_again == "no":
+        print("Thanks for playing! Goodbye!")
+        break
+    
