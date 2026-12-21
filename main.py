@@ -8,7 +8,18 @@ secret_number = random.randint(1, 100)
 attempts = 7
 
 while attempts > 0:
-    guess = int(input("Enter your guess: "))
+
+    try:
+        guess = int(input("Enter your guess: "))
+
+    except ValueError:
+        print("Invalid input! Please enter a whole number.")
+        continue
+
+    if guess < 1 or guess > 100:
+        print("Please enter a number between 1 and 100.")
+        continue
+
     attempts -= 1
 
     if guess == secret_number:
@@ -17,10 +28,10 @@ while attempts > 0:
         break
 
     elif guess < secret_number:
-        print("Too low!")
+        print("Too low! Try a higher number.")
 
     else:
-        print("Too high!")
+        print("Too high! Try a lower number.")
 
     print("Attempts remaining:", attempts)
 
