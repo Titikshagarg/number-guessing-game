@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Seven Guesses | Tia's Arcade</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <canvas id="sky"></canvas>
+
+    <main>
+
+        <header>✦ TIA'S ARCADE ✦</header>
+
+        <section class="game">
+
+            <nav>
+                <span id="round">ROUND 01</span>
+                <button id="restart">↻ Restart</button>
+            </nav>
+
+            <article>
+
+                <svg width="88" height="75"
+                     viewBox="0 0 22 19"
+                     shape-rendering="crispEdges"
+                     aria-hidden="true">
+
+                    <path fill="#351f53"
+                    d="M6 1h10v1h2v2h2v3h1v11h-4v-2h-2v2h-3v-2h-2v2H7v-2H5v2H1V7h1V4h2V2h2z"/>
+
+                    <path fill="#ffadce"
+                    d="M6 2h10v1h2v2h1v2h1v10h-2v-2h-4v2h-1v-2H9v2H8v-2H4v2H2V7h1V5h1V3h2z"/>
+
+                    <path fill="white"
+                    d="M6 3h5v1H6v1H5V4h1z"/>
+
+                    <path fill="#351f53"
+                    d="M6 7h2v3H6zm8 0h2v3h-2zm-5 3h1v1h2v-1h1v2H9z"/>
+
+                    <path fill="#ff5b91"
+                    d="M4 10h3v2H4zm11 0h3v2h-3z"/>
+
+                </svg>
+
+                <h1>Seven Guesses</h1>
+
+                <p>Guess my number from 1 to 100.</p>
+
+                <div id="hearts" aria-hidden="true"></div>
+
+                <div id="count"></div>
+
+                <div id="message" role="status">
+                    Can you find it in 7 guesses?
+                </div>
+
+                <form id="guessForm">
+
+                    <input
+                        type="text"
+                        id="guessInput"
+                        placeholder="Your guess"
+                        aria-label="Your guess"
+                        inputmode="numeric"
+                        autocomplete="off"
+                    >
+
+                    <button type="submit" id="guessButton">
+                        Guess →
+                    </button>
+
+                </form>
+
+                <small>YOUR GUESSES</small>
+
+                <div id="history">—</div>
+
+            </article>
+
+        </section>
+
+        <footer>
+            Made by Tia ·
+            <a href="https://github.com/Titikshagarg/number-guessing-game"
+               target="_blank"
+               rel="noopener">
+                Python version ↗
+            </a>
+        </footer>
+
+    </main>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
